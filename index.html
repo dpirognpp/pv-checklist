@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pistachio: чек-лист виллы и сети</title>
+<style>
+body{font:16px/1.4 system-ui,sans-serif;margin:0;background:#f4f4f1;color:#1d1d1b}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #ccc;padding:8px 10px;z-index:2}
+h1{font-size:17px;margin:0 0 6px} h2{font-size:15px;margin:18px 10px 6px}
+nav{display:flex;gap:6px;overflow-x:auto} button{font:inherit;padding:8px 10px;border:1px solid #999;background:#fff;border-radius:6px;cursor:pointer;white-space:nowrap}
+nav button.on{background:#1d1d1b;color:#fff}
+.it{background:#fff;margin:6px 10px;padding:10px;border-radius:8px;border-left:6px solid #bbb}
+.it.ok{border-color:#2e8b3d}.it.bad{border-color:#c0392b}.it.na{border-color:#888;opacity:.6}
+.it.ok{background:#eef8ef}.it.bad{background:#fdeeee}
+@media (max-width:600px){header{position:static}.it{margin:6px 4px}.row>button{flex:1;min-height:46px}button{min-height:44px}}
+html{-webkit-text-size-adjust:100%}main,footer{max-width:820px;margin:auto}input,textarea{font-size:16px}
+.txt{display:flex;gap:10px;align-items:flex-start;font-size:19px;line-height:1.35}.txt>div:first-child{flex:1}.ru{margin-top:6px;color:#333}
+.mark{font-size:56px;line-height:1;font-weight:700;min-width:56px;text-align:center}.ok .mark{color:#1f8f35}.bad .mark{color:#d11f1f}
+.media button{margin-top:6px;width:100%}dialog{border-radius:8px;border:1px solid #999}dialog input{display:block;margin:8px 0;width:100%;box-sizing:border-box}dialog button{margin-right:8px}.id{color:#666;font-size:13px;word-break:break-all}.urg{color:#c0392b;font-weight:600;font-size:13px}
+.row{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.row button.on{background:#333;color:#fff}
+textarea{width:100%;box-sizing:border-box;margin-top:6px;font:inherit;min-height:38px}
+footer{padding:12px 10px 40px} pre{white-space:pre-wrap;background:#fff;padding:10px;border-radius:8px}
+@media print{header nav,.row button,footer button{display:none}}
+button{white-space:pre-line;font-size:18px;font-weight:600;line-height:1.3}
+.row button.v-ok,.row button.v-ok.on{background:#1f8f35;color:#fff;border-color:#1f8f35}
+.row button.v-bad,.row button.v-bad.on{background:#c62121;color:#fff;border-color:#c62121}
+.row button.v-na,.row button.v-na.on{background:#e4e4e0;color:#1d1d1b;border-color:#999}
+.row button.on{outline:4px solid #111;outline-offset:1px}
+nav button{white-space:pre;font-size:16px}
+@media (max-width:600px){.it .row>button{flex:1 1 100%}}
+</style></head><body>
+<header><h1>Pistachio: проверка работ: <span id="sum"></span></h1><nav id="nav"></nav><div id="net" class="id"></div>
+<div class="row"><label>Pemeriksa · Кто проверял <input id="who" size="12"></label><label>Tanggal · Дата <input id="date" type="date"></label></div></header>
+<main id="main"></main>
+<footer>
+<div class="row"><button id="rep">Laporan teks
+Отчёт текстом</button><button id="exp">Simpan ke file
+Сохранить в файл</button><label><button id="impb">Muat dari file
+Загрузить из файла</button><input id="imp" type="file" accept=".json" hidden></label><button onclick="print()">Cetak
+Печать</button></div>
+<pre id="out" hidden></pre>
+<p class="id">По ссылке отметки общие для всех и лежат на Google Диске. Принять или отклонить пункт можно только с паролем. Файл, открытый без ссылки, хранит отметки только в этом браузере. Этапы: поручение заказчика 26.12, протоколы совещаний, план работ 16.11. Редакция 26.12.2026.</p>
+</footer>
+<script>
+// [русский, индонезийский, срочно по поручению 26.12]
+const VILLA=[
+['1. Конструкции',[
+ ['Монолит и колонны закончены, нет трещин и оголённой арматуры','Beton dan kolom selesai, tanpa retak dan besi terbuka'],
+ ['Металлические крепления усилены, химические анкеры схватились до соединения элементов','Sambungan logam diperkuat, angkur kimia sudah kering sebelum dipasang'],
+ ['Дерево и бамбук без грибка и плесени, обработаны','Kayu dan bambu bebas jamur, sudah diberi perlakuan']]],
+['2. Крыша',[
+ ['Контур крыши ровный (прогиб или горб не больше 20 мм), соответствует проекту','Garis atap lurus (selisih maks. 20 mm), sesuai desain'],
+ ['Нет протечек и щелей у коньков и свесов','Tidak ada bocor dan celah pada atap']]],
+['3. Полы первого этажа',[
+ ['Подшивка снизу без щелей','Plafon bawah lantai tanpa celah',1],
+ ['Фанера закреплена жёстко: не скрипит, не прогибается','Multiplek terpasang kaku, tidak bunyi, tidak melendut',1],
+ ['Утеплитель и лаги уложены по всей площади','Insulasi dan balok lantai lengkap'],
+ ['Видеоотчёт по вилле снят и отправлен заказчику','Video laporan villa sudah dibuat dan dikirim',1]]],
+['4. Стены второго этажа',[
+ ['Монтаж межкомнатных стен начат / закончен (записать что)','Pemasangan dinding dalam lantai 2',1],
+ ['Стены вертикальны (проверено уровнем, отклонение записано)','Dinding tegak (cek waterpass, catat selisih)',1],
+ ['Углы прямые (проверены диагонали, записаны)','Sudut siku (cek diagonal, catat)',1]]],
+['5. Герметизация',[
+ ['Стыки стен с соседними виллами без щелей','Sambungan dinding dengan villa sebelah tanpa celah',1],
+ ['Стыки стен с крышей и потолком без щелей','Sambungan dinding dengan atap dan plafon tanpa celah',1]]],
+['6. Лестница, окна, двери',[
+ ['Лестница смонтирована по замерам, жёсткая, ступени ровные','Tangga terpasang kaku, anak tangga rata'],
+ ['Окна установлены, открываются, примыкания закрыты','Jendela terpasang, bisa dibuka, celah tertutup'],
+ ['Двери установлены, не заедают','Pintu terpasang, tidak macet']]],
+['7. Внутренние сети',[
+ ['Электрика по чертежам ред. 10 (16.12), фото трасс до зашивки','Listrik sesuai gambar rev. 10, foto sebelum ditutup'],
+ ['Водопровод проверен под давлением, нет протечек','Pipa air diuji tekanan, tidak bocor'],
+ ['Канализация пролита водой, уклоны есть, нет протечек','Saluran air kotor diuji siram, kemiringan cukup'],
+ ['Водонагреватели: места и подводки готовы (100 л и 60 л)','Tempat dan pipa water heater siap (100 L dan 60 L)'],
+ ['Кондиционеры: трассы фреона и дренаж конденсата проложены','Pipa AC dan drain kondensat terpasang']]],
+['8. Отделка и сдача',[
+ ['Напольное покрытие и санузлы закончены, уклон к трапу','Lantai dan kamar mandi selesai, miring ke floor drain'],
+ ['Наружные блоки кондиционеров на ножках с навесом; под полом геотекстиль и щебень','Unit luar AC pakai dudukan dan atap; geotekstil dan kerikil di bawah lantai'],
+ ['Два огнетушителя, расстояние не больше 15 м','Dua APAR, jarak maks. 15 m']]]];
+const POOL=[['9. Приватный бассейн',[
+ ['Чаша и гидроизоляция выполнены, проверка наливом 24 часа','Kolam dan waterproofing, uji rendam 24 jam'],
+ ['Вода на бассейн берётся сырая, мимо очистки; выпуски и перелив готовы','Air kolam dari air baku; outlet dan overflow siap']]]];
+const NET=[
+['Дренаж',[
+ ['Углы наклона септика и стыки проверены повторно ДО засыпки','Kemiringan septik dan sambungan dicek ulang SEBELUM urug',1],
+ ['Уклон дренажной линии не меньше 1 %, без обратных участков (нивелир)','Kemiringan drainase min. 1 %, tanpa balik (waterpass)'],
+ ['Линия пролита водой, снято видео стока','Uji siram dan video aliran'],
+ ['Фото стыков и колодцев до засыпки, засыпка выполнена','Foto sambungan sebelum urug, urugan selesai',1],
+ ['Выпуск через подпорную стену в канал выполнен по узлу','Outlet lewat dinding penahan sesuai detail'],
+ ['Канал субак расчищен','Saluran subak sudah dibersihkan']]],
+['Канализация и септики',[
+ ['Выпуски вилл 4″ с уклоном около 2 %, кольцо 6″ около 1 %','Outlet villa 4 inci miring ±2 %, ring 6 inci ±1 %'],
+ ['Врезки косым тройником 45° по потоку, ревизии на месте','Sambungan WYE 45° searah aliran, ada bak kontrol'],
+ ['Септик малой виллы V10 отдельный','Septik terpisah untuk villa kecil V10']]],
+['Чистая вода',[
+ ['Труба по наружным сетям (лист 2), диаметр и марка записаны','Pipa sesuai gambar jaringan lembar 2'],
+ ['Опрессовка участка до засыпки','Uji tekanan sebelum urug'],
+ ['Отдельные линии сырой воды: на приватные бассейны и на общий','Jalur air baku terpisah untuk kolam']]],
+['Траншеи, электрика, слаботочка',[
+ ['Канализация и силовые кабели в отдельной траншее от дренажной трубы','Air kotor dan kabel listrik terpisah dari pipa drainase'],
+ ['Электрика, вода и линии септиков раздельно (сдвоенный бетонный лоток)','Listrik, air dan septik terpisah (saluran beton ganda)'],
+ ['Кабели в защите, лента-предупреждение, фото до засыпки','Kabel terlindung, pita peringatan, foto sebelum urug'],
+ ['Пожарная сигнализация и интернет по листам 5 и 6','Alarm kebakaran dan internet sesuai lembar 5 dan 6']]],
+['Насосная, баки, общий бассейн',[
+ ['Насосная: стены, пол, приямок, кровля, дверь, вентиляция','Ruang pompa: dinding, lantai, sump pit, atap, pintu, ventilasi'],
+ ['Выгородка и два бака по 5100 л','Enclosure dan dua tangki 5100 L'],
+ ['Общий бассейн по утверждённому чертежу 10.10','Kolam bersama sesuai gambar disetujui 10.10']]]];
+const TABS=[...Array.from({length:9},(_,i)=>({k:'V'+(i+1),n:'Вилла '+(i+1),g:i>=4?VILLA.concat(POOL):VILLA})),{k:'NET',n:'Внешние сети',g:NET}];
+const KEY='pistachio-check-v1';let S={},cur='V1';
+try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+const API='https://script.google.com/macros/s/AKfycbyWdNsccl2sHgcv8VWaahxjxys8GrvQQh_v2oeodnnyiTcTF_aweYqnMg5CoAdXP-ab/exec';
+let LK='';try{LK=new URLSearchParams(location.hash.slice(1)).get('k')||localStorage.getItem('pistachio-k')||'';if(LK)localStorage.setItem('pistachio-k',LK)}catch(e){}
+const ONLINE=!!LK;const UP={};const CHUNK=5*1024*1024;
+const call=async(fn,...a)=>{const r=await fetch(API,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:LK,fn,a})});const j=await r.json();if(j.err)throw new Error(j.err);return j.ok};
+const b64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.slice(r.result.indexOf(',')+1));r.onerror=no;r.readAsDataURL(blob)});
+const status=(id,x)=>{UP[id]=x;const e=document.querySelector(`[data-u="${id}"]`);if(e)e.textContent=x};
+async function upload(t,i,files){for(const f of files){try{if(!f.size)throw new Error('пустой файл');
+ const stamp=new Date().toISOString().slice(0,19).replace(/[:T]/g,'-');const name=`${stamp}_${t.k}_etap${parseInt(i.g,10)||0}_punkt${+i.id.split('.').pop()+1}_${f.name}`;
+ status(i.id,`Загружаю ${f.name}: 0 %`);const url=await call('startUpload',t.k,name,f.type||'application/octet-stream',f.size);
+ for(let p=0;p<f.size;p+=CHUNK){await call('sendChunk',url,await b64(f.slice(p,p+CHUNK)),p,f.size);status(i.id,`Загружаю ${f.name}: ${Math.round(Math.min(p+CHUNK,f.size)*100/f.size)} %`)}
+ const v=S[i.id]||{};S[i.id]={...v,f:[...(v.f||[]),name],by:$('who').value};save();push(i.id);status(i.id,`На Диске: ${name}`)}
+ catch(e){status(i.id,`НЕ загружено: ${f.name}. ${e.message||e}. Проверьте связь и выберите файл ещё раз.`);return}}}
+window.onbeforeunload=e=>{if(Object.values(UP).some(x=>x.startsWith('Загружаю')))e.preventDefault()};
+const PKEY=KEY+'-pending';let PEND={};try{PEND=JSON.parse(localStorage.getItem(PKEY))||{}}catch(e){}
+const keep=()=>{try{localStorage.setItem(PKEY,JSON.stringify(PEND))}catch(e){}};const T={};
+const net=x=>{const e=$('net');if(e)e.textContent=x};
+function push(id,wait){if(!ONLINE)return;PEND[id]=Date.now();keep();clearTimeout(T[id]);T[id]=setTimeout(()=>send(id),wait||0)}
+async function send(id){const stamp=PEND[id];try{await call('saveItem',id,JSON.stringify(S[id]||{}));if(PEND[id]==stamp){delete PEND[id];keep()}if(!Object.keys(PEND).length)net('Отметки сохранены на Диске · Tersimpan')}catch(e){net('Нет связи, отметки пока только в этом телефоне · Belum tersimpan')}}
+async function sync(){if(!ONLINE)return;for(const id of Object.keys(PEND))await send(id);
+ try{const R=JSON.parse(await call('loadState'));for(const id in R)if(!PEND[id])S[id]=R[id];save();if(document.activeElement.tagName!='TEXTAREA'){const y=scrollY;draw();scrollTo(0,y)}if(!Object.keys(PEND).length)net('Обновлено с Диска · Diperbarui')}catch(e){net('Нет связи с Диском · Tidak ada koneksi')}}
+const apply=(id,s)=>{S[id]={...(S[id]||{}),s};save();const y=scrollY;draw();scrollTo(0,y)};
+const PASS='pistachio-pass';
+function askPass(){return new Promise(done=>{const d=el('dialog'),f=el('input'),ok=el('button','','OK'),no=el('button','','Batal\nОтмена');f.type='password';f.autocomplete='off';
+ d.append(el('div','','Kata sandi pemeriksa · Пароль проверяющего'),f,ok,no);const end=x=>{d.close();d.remove();done(x)};ok.onclick=()=>end(f.value);no.onclick=()=>end('');d.oncancel=()=>end('');f.onkeydown=e=>{if(e.key=='Enter')end(f.value)};document.body.append(d);d.showModal();f.focus()})}
+async function verdict(id,s){if(!ONLINE){apply(id,s);return}
+ let p='';try{p=sessionStorage.getItem(PASS)||''}catch(e){}
+ if(!p)p=await askPass();if(!p)return;
+ try{await call('setVerdict',id,s,$('who').value,p);try{sessionStorage.setItem(PASS,p)}catch(e){}apply(id,s);net('Вердикт сохранён на Диске · Tersimpan')}
+ catch(e){try{sessionStorage.removeItem(PASS)}catch(x){}alert('Вердикт не сохранён: '+(e.message||e))}}
+const items=t=>t.g.flatMap((g,i)=>g[1].map((x,j)=>({id:t.k+'.'+g[0]+'.'+j,x,g:g[0]})));
+function count(t){const a=items(t),v=a.map(i=>(S[i.id]||{}).s);return{ok:v.filter(s=>s=='ok').length,bad:v.filter(s=>s=='bad').length,all:a.length-v.filter(s=>s=='na').length}}
+function nav(){$('nav').replaceChildren(...TABS.map(t=>{const c=count(t);const b=el('button',t.k==cur?'on':'',`${t.k=='NET'?'Jaringan luar':'Villa '+t.k.slice(1)}\n${t.n} ${c.ok}/${c.all}${c.bad?' ⚠'+c.bad:''}`);b.onclick=()=>{cur=t.k;draw()};return b}));
+ const c=TABS.map(count).reduce((a,b)=>({ok:a.ok+b.ok,bad:a.bad+b.bad,all:a.all+b.all}));$('sum').textContent=`принято ${c.ok} из ${c.all}, замечаний ${c.bad}`}
+function draw(){const t=TABS.find(t=>t.k==cur);const out=[];let last='';
+ for(const i of items(t)){if(i.g!=last){out.push(el('h2','',i.g));last=i.g}
+  const v=S[i.id]||{};const d=el('div','it '+(v.s||''));const h=el('div','txt'),tx=el('div');tx.append(el('div','idn',i.x[1]),el('div','ru',i.x[0]));h.append(tx,el('div','mark',v.s=='ok'?'✔':v.s=='bad'?'✖':''));d.append(h);if(i.x[2])d.append(el('div','urg','Mendesak, 26.12 · срочно, поручение 26.12'));
+  const r=el('div','row');for(const[s,n]of[['ok','Diterima\nПринято'],['bad','Ada catatan\nЗамечание'],['na','Tidak berlaku\nНе относится']]){const b=el('button','v-'+s+(v.s==s?' on':''),n);b.onclick=()=>verdict(i.id,v.s==s?'':s);r.append(b)}
+  const media=el('div','media');if(ONLINE){for(const[label,accept,cap]of[['🎙 Rekam suara\nЗаписать голос','audio/*',true],['🎥 Rekam video\nСнять видео','video/*',true],['📷 Foto / file\nФото или файл','image/*,video/*,audio/*',false]]){
+   const pick=el('input');pick.type='file';pick.accept=accept;if(cap)pick.setAttribute('capture','environment');else pick.multiple=true;pick.hidden=true;pick.onchange=()=>upload(t,i,[...pick.files]);const pb=el('button','',label);pb.onclick=()=>pick.click();media.append(pb,pick)}}
+  const st=el('div','id',UP[i.id]||((v.f||[]).length?'На Диске: '+v.f.length+' файл(ов): '+v.f.join(', '):''));st.dataset.u=i.id;media.append(st);d.append(media);
+  const a=el('textarea');a.placeholder='Catatan, ukuran, batas waktu\nЧто увидел, размеры, срок исправления';a.rows=3;a.value=v.c||'';a.oninput=()=>{S[i.id]={...(S[i.id]||{}),c:a.value,by:$('who').value};save();push(i.id,1500)};d.append(r,a);out.push(d)}
+ $('main').replaceChildren(...out);nav()}
+for(const k of ['who','date']){$(k).value=S['_'+k]||'';$(k).oninput=()=>{S['_'+k]=$(k).value;save()}}
+$('rep').onclick=()=>{let s=`Проверка Pistachio ${S._date||''} ${S._who||''}\n`;for(const t of TABS){const c=count(t);s+=`\n${t.n}: принято ${c.ok} из ${c.all}\n`;for(const i of items(t)){const v=S[i.id]||{};if(v.s=='bad'||v.c)s+=`- ${v.s=='bad'?'замечание':'заметка'}: ${i.x[0]}${v.c?'. '+v.c:''}\n`}}$('out').hidden=false;$('out').textContent=s};
+$('exp').onclick=()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download=`Proverka_Pistachio_${S._date||'bez_daty'}.json`;a.click()};
+$('impb').onclick=()=>$('imp').click();
+$('imp').onchange=async e=>{try{S=JSON.parse(await e.target.files[0].text());save();$('who').value=S._who||'';$('date').value=S._date||'';draw()}catch(x){alert('Файл не читается')}};
+draw();sync();if(ONLINE){setInterval(sync,60000);window.addEventListener('online',sync)}
+</script></body></html>
