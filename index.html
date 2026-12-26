@@ -28,7 +28,8 @@ nav button{white-space:pre;font-size:16px}
 @media (max-width:600px){.it .row>button{flex:1 1 100%}}
 </style></head><body>
 <header><h1>Pistachio: проверка работ: <span id="sum"></span></h1><nav id="nav"></nav><div id="net" class="id"></div>
-<div class="row"><label>Pemeriksa · Кто проверял <input id="who" size="12"></label><label>Tanggal · Дата <input id="date" type="date"></label></div></header>
+<div class="row"><label>Pemeriksa · Кто проверял <input id="who" size="12"></label><label>Tanggal · Дата <input id="date" type="date"></label><button id="setp">Atur kata sandi
+Задать пароль</button></div></header>
 <main id="main"></main>
 <footer>
 <div class="row"><button id="rep">Laporan teks
@@ -133,10 +134,16 @@ const apply=(id,s)=>{S[id]={...(S[id]||{}),s};save();const y=scrollY;draw();scro
 const PASS='pistachio-pass';
 function askPass(){return new Promise(done=>{const d=el('dialog'),f=el('input'),ok=el('button','','OK'),no=el('button','','Batal\nОтмена');f.type='password';f.autocomplete='off';
  d.append(el('div','','Kata sandi pemeriksa · Пароль проверяющего'),f,ok,no);const end=x=>{d.close();d.remove();done(x)};ok.onclick=()=>end(f.value);no.onclick=()=>end('');d.oncancel=()=>end('');f.onkeydown=e=>{if(e.key=='Enter')end(f.value)};document.body.append(d);d.showModal();f.focus()})}
+async function setPass(){const d=el('dialog'),a=el('input'),b=el('input'),c=el('input'),ok=el('button','','Simpan\nСохранить'),no=el('button','','Batal\nОтмена');
+ for(const x of[a,b,c]){x.type='password';x.autocomplete='off';x.style.width='100%'}
+ d.append(el('div','','Kode pribadi atau kata sandi lama · Личный код или старый пароль'),a,el('div','','Kata sandi baru (min. 6) · Новый пароль (от 6 знаков)'),b,el('div','','Ulangi · Повторите'),c,ok,no);
+ const end=()=>{d.close();d.remove()};no.onclick=end;ok.onclick=async()=>{if(b.value!==c.value){alert('Пароли не совпадают · Tidak sama');return}
+  ok.disabled=true;try{const name=await call('setPassword',a.value,b.value);try{sessionStorage.removeItem(PASS)}catch(e){}end();alert('Пароль сохранён · Tersimpan: '+name)}catch(e){ok.disabled=false;alert(e.message||e)}};
+ document.body.append(d);d.showModal()}
 async function verdict(id,s){if(!ONLINE){apply(id,s);return}
  let p='';try{p=sessionStorage.getItem(PASS)||''}catch(e){}
  if(!p)p=await askPass();if(!p)return;
- try{await call('setVerdict',id,s,$('who').value,p);try{sessionStorage.setItem(PASS,p)}catch(e){}apply(id,s);net('Вердикт сохранён на Диске · Tersimpan')}
+ try{const name=await call('setVerdict',id,s,$('who').value,p);S[id]={...(S[id]||{}),vby:name};try{sessionStorage.setItem(PASS,p)}catch(e){}apply(id,s);net('Вердикт сохранён на Диске · Tersimpan')}
  catch(e){try{sessionStorage.removeItem(PASS)}catch(x){}alert('Вердикт не сохранён: '+(e.message||e))}}
 const items=t=>t.g.flatMap((g,i)=>g[1].map((x,j)=>({id:t.k+'.'+g[0]+'.'+j,x,g:g[0]})));
 function count(t){const a=items(t),v=a.map(i=>(S[i.id]||{}).s);return{ok:v.filter(s=>s=='ok').length,bad:v.filter(s=>s=='bad').length,all:a.length-v.filter(s=>s=='na').length}}
@@ -144,7 +151,7 @@ function nav(){$('nav').replaceChildren(...TABS.map(t=>{const c=count(t);const b
  const c=TABS.map(count).reduce((a,b)=>({ok:a.ok+b.ok,bad:a.bad+b.bad,all:a.all+b.all}));$('sum').textContent=`принято ${c.ok} из ${c.all}, замечаний ${c.bad}`}
 function draw(){const t=TABS.find(t=>t.k==cur);const out=[];let last='';
  for(const i of items(t)){if(i.g!=last){out.push(el('h2','',i.g));last=i.g}
-  const v=S[i.id]||{};const d=el('div','it '+(v.s||''));const h=el('div','txt'),tx=el('div');tx.append(el('div','idn',i.x[1]),el('div','ru',i.x[0]));h.append(tx,el('div','mark',v.s=='ok'?'✔':v.s=='bad'?'✖':''));d.append(h);if(i.x[2])d.append(el('div','urg','Mendesak, 26.12 · срочно, поручение 26.12'));
+  const v=S[i.id]||{};const d=el('div','it '+(v.s||''));const h=el('div','txt'),tx=el('div');tx.append(el('div','idn',i.x[1]),el('div','ru',i.x[0]));h.append(tx,el('div','mark',v.s=='ok'?'✔':v.s=='bad'?'✖':''));d.append(h);if(v.s&&v.vby)d.append(el('div','id','✎ '+v.vby));if(i.x[2])d.append(el('div','urg','Mendesak, 26.12 · срочно, поручение 26.12'));
   const r=el('div','row');for(const[s,n]of[['ok','Diterima\nПринято'],['bad','Ada catatan\nЗамечание'],['na','Tidak berlaku\nНе относится']]){const b=el('button','v-'+s+(v.s==s?' on':''),n);b.onclick=()=>verdict(i.id,v.s==s?'':s);r.append(b)}
   const media=el('div','media');if(ONLINE){for(const[label,accept,cap]of[['🎙 Rekam suara\nЗаписать голос','audio/*',true],['🎥 Rekam video\nСнять видео','video/*',true],['📷 Foto / file\nФото или файл','image/*,video/*,audio/*',false]]){
    const pick=el('input');pick.type='file';pick.accept=accept;if(cap)pick.setAttribute('capture','environment');else pick.multiple=true;pick.hidden=true;pick.onchange=()=>upload(t,i,[...pick.files]);const pb=el('button','',label);pb.onclick=()=>pick.click();media.append(pb,pick)}}
@@ -157,4 +164,5 @@ $('exp').onclick=()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.
 $('impb').onclick=()=>$('imp').click();
 $('imp').onchange=async e=>{try{S=JSON.parse(await e.target.files[0].text());save();$('who').value=S._who||'';$('date').value=S._date||'';draw()}catch(x){alert('Файл не читается')}};
 draw();sync();if(ONLINE){setInterval(sync,60000);window.addEventListener('online',sync)}
+if(ONLINE)$('setp').onclick=setPass;else $('setp').hidden=true;
 </script></body></html>
