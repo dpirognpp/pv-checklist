@@ -32,21 +32,22 @@ nav button{white-space:pre;font-size:16px}
 main button.sec{display:block;width:calc(100% - 12px);margin:8px 6px 0;text-align:left;white-space:pre-line;background:#e4e4e0;font-size:18px;scroll-margin-top:70px}
 main button.sec.open{background:#333;color:#fff;border-color:#333}
 @media print{#bar{display:none}.sb[hidden]{display:block!important}}
+.btn{display:block;width:100%;box-sizing:border-box;text-align:center;padding:10px;border-radius:6px;background:#0f6b3a;color:#fff;font-weight:700;text-decoration:none}
+.st{display:inline-block;padding:3px 10px;border-radius:12px;font-weight:700;font-size:14px}.hist{font-size:14px;color:#333;margin-top:6px}.files a{display:inline-block;margin:6px 10px 0 0;font-size:17px}
+input[type=date]{min-height:36px}
 </style></head><body>
 <header><h1>Pistachio: pemeriksaan pekerjaan · проверка работ<br><span id="sum"></span></h1><nav id="nav"></nav><div id="net" class="id"></div>
+<div class="row"><a id="xls" class="btn" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/19MuIMott1BlNC8H6soQbQ6jPq8qiIjCfT8wo6XP-Trc/edit">Buka laporan · Открыть отчёт</a></div>
 <div class="row"><label>Pemeriksa · Кто проверял <input id="who" size="12"></label><label>Tanggal · Дата <input id="date" type="date"></label><button id="setp">Atur kata sandi
 Задать пароль</button></div></header>
-<div id="bar"><div id="cur"></div><button id="top">Pilih villa
+<div id="bar"><div id="cur"></div><button id="rem">Catatan
+Замечания</button><button id="top">Pilih villa
 Выбрать виллу</button><button id="fold">Tutup
 Свернуть</button></div>
 <main id="main"></main>
 <footer>
-<div class="row"><button id="rep">Laporan teks
-Отчёт текстом</button><button id="exp">Simpan ke file
-Сохранить в файл</button><label><button id="impb">Muat dari file
-Загрузить из файла</button><input id="imp" type="file" accept=".json" hidden></label><button onclick="print()">Cetak
+<div class="row"><button onclick="print()">Cetak
 Печать</button></div>
-<pre id="out" hidden></pre>
 <p class="id">Tanda lewat tautan terlihat oleh semua dan tersimpan di Google Drive. Menerima atau menolak butir hanya dengan kata sandi. Berkas yang dibuka tanpa tautan menyimpan tanda hanya di browser ini. Edisi 26.12.2026.<br>Отметки по ссылке общие для всех и лежат на Google Диске. Принять или отклонить пункт можно только с паролем. Файл без ссылки хранит отметки только в этом браузере. Редакция 26.12.2026.</p>
 </footer>
 <script>
@@ -101,14 +102,42 @@ const VILLA=[
  ['Водосток с крыши','Talang dan pembuangan air hujan'],
  ['Наружные блоки кондиционеров','Unit luar AC'],
  ['Геотекстиль и щебень под полом','Geotekstil dan kerikil di bawah lantai']]]];
-const POOL=[
-['10. Приватный бассейн',[
+const FINAL=[
+['Финальный видеоотчёт',[
+ ['Видеоотчёт по вилле снят и отправлен заказчику','Video laporan villa sudah dibuat dan dikirim',1]]]];
+const EXTRA=[
+['Здание ресепшена',[
+ ['Каркас здания и фундамент','Rangka bangunan dan pondasi'],
+ ['Полы и стены','Lantai dan dinding'],
+ ['Крыша','Atap'],
+ ['Окна и двери','Jendela dan pintu'],
+ ['Инженерные сети','Instalasi'],
+ ['Отделка и мебель','Finishing dan furnitur'],
+ ['Противопожарные средства','Perlengkapan pemadam kebakaran']]],
+['Бассейн виллы 5',[
+ ['Конструктив чаши и агрегатного отсека','Struktur kolam dan ruang pompa kolam'],
+ ['Гидроизоляция чаши и агрегатного отсека','Waterproofing kolam dan ruang pompa kolam'],
+ ['Трубопроводы обвязки бассейна','Pipa sirkulasi kolam']]],
+['Бассейн виллы 6',[
+ ['Конструктив чаши и агрегатного отсека','Struktur kolam dan ruang pompa kolam'],
+ ['Гидроизоляция чаши и агрегатного отсека','Waterproofing kolam dan ruang pompa kolam'],
+ ['Трубопроводы обвязки бассейна','Pipa sirkulasi kolam']]],
+['Бассейн виллы 7',[
+ ['Конструктив чаши и агрегатного отсека','Struktur kolam dan ruang pompa kolam'],
+ ['Гидроизоляция чаши и агрегатного отсека','Waterproofing kolam dan ruang pompa kolam'],
+ ['Трубопроводы обвязки бассейна','Pipa sirkulasi kolam']]],
+['Бассейн виллы 8',[
+ ['Конструктив чаши и агрегатного отсека','Struktur kolam dan ruang pompa kolam'],
+ ['Гидроизоляция чаши и агрегатного отсека','Waterproofing kolam dan ruang pompa kolam'],
+ ['Трубопроводы обвязки бассейна','Pipa sirkulasi kolam']]],
+['Бассейн виллы 9',[
+ ['Конструктив чаши и агрегатного отсека','Struktur kolam dan ruang pompa kolam'],
+ ['Гидроизоляция чаши и агрегатного отсека','Waterproofing kolam dan ruang pompa kolam'],
+ ['Трубопроводы обвязки бассейна','Pipa sirkulasi kolam']]],
+['Общий бассейн',[
  ['Конструктив чаши и агрегатного отсека','Struktur kolam dan ruang pompa kolam'],
  ['Гидроизоляция чаши и агрегатного отсека','Waterproofing kolam dan ruang pompa kolam'],
  ['Трубопроводы обвязки бассейна','Pipa sirkulasi kolam']]]];
-const FINAL=[
-['Финальный видеоотчёт по вилле',[
- ['Видеоотчёт по вилле снят и отправлен заказчику','Video laporan villa sudah dibuat dan dikirim',1]]]];
 const NET=[
 ['Дренаж',[
  ['Углы наклона септика и стыки проверены повторно ДО засыпки','Kemiringan septik dan sambungan dicek ulang SEBELUM urug',1],
@@ -134,11 +163,12 @@ const NET=[
  ['Насосная: стены, пол, приямок, кровля, дверь, вентиляция','Ruang pompa: dinding, lantai, sump pit, atap, pintu, ventilasi'],
  ['Выгородка и два бака по 5100 л','Enclosure dan dua tangki 5100 L'],
  ['Общий бассейн по утверждённому чертежу 10.10','Kolam bersama sesuai gambar disetujui 10.10']]]];
-const GID={'1. Каркас здания':'1. Rangka bangunan','2. Полы и стены первого этажа':'2. Lantai dan dinding lantai 1','3. Полы и стены второго этажа':'3. Lantai dan dinding lantai 2','4. Крыша':'4. Atap','5. Лестницы, окна и двери':'5. Tangga, jendela dan pintu','6. Внутренние инженерные сети':'6. Instalasi dalam villa','7. Встраиваемая мебель и оснащение':'7. Furnitur tanam dan perlengkapan','8. Санузлы и чистовая отделка':'8. Kamar mandi dan finishing','9. Террасы и наружные работы':'9. Teras dan pekerjaan luar','10. Приватный бассейн':'10. Kolam pribadi','Финальный видеоотчёт по вилле':'Video laporan akhir villa','Дренаж':'Drainase','Канализация и септики':'Air limbah dan septik','Чистая вода':'Air bersih','Траншеи, электрика, слаботочка':'Galian, listrik, arus lemah','Насосная, баки, общий бассейн':'Ruang pompa, tangki, kolam bersama'};
-const SLUG={'1. Каркас здания':'karkas','2. Полы и стены первого этажа':'etazh1','3. Полы и стены второго этажа':'etazh2','4. Крыша':'krysha','5. Лестницы, окна и двери':'lestnica-okna-dveri','6. Внутренние инженерные сети':'seti','7. Встраиваемая мебель и оснащение':'mebel','8. Санузлы и чистовая отделка':'sanuzly-otdelka','9. Террасы и наружные работы':'terrasy','10. Приватный бассейн':'bassein','Финальный видеоотчёт по вилле':'video','Дренаж':'drenazh','Канализация и септики':'kanalizaciya','Чистая вода':'voda','Траншеи, электрика, слаботочка':'transhei-elektrika','Насосная, баки, общий бассейн':'nasosnaya-bassein'};
+const GID={'1. Каркас здания':'1. Rangka bangunan','2. Полы и стены первого этажа':'2. Lantai dan dinding lantai 1','3. Полы и стены второго этажа':'3. Lantai dan dinding lantai 2','4. Крыша':'4. Atap','5. Лестницы, окна и двери':'5. Tangga, jendela dan pintu','6. Внутренние инженерные сети':'6. Instalasi dalam villa','7. Встраиваемая мебель и оснащение':'7. Furnitur tanam dan perlengkapan','8. Санузлы и чистовая отделка':'8. Kamar mandi dan finishing','9. Террасы и наружные работы':'9. Teras dan pekerjaan luar','Здание ресепшена':'Gedung resepsionis','Бассейн виллы 5':'Kolam pribadi villa 5','Бассейн виллы 6':'Kolam pribadi villa 6','Бассейн виллы 7':'Kolam pribadi villa 7','Бассейн виллы 8':'Kolam pribadi villa 8','Бассейн виллы 9':'Kolam pribadi villa 9','Общий бассейн':'Kolam bersama','Финальный видеоотчёт':'Video laporan akhir','Дренаж':'Drainase','Канализация и септики':'Air limbah dan septik','Чистая вода':'Air bersih','Траншеи, электрика, слаботочка':'Galian, listrik, arus lemah','Насосная, баки, общий бассейн':'Ruang pompa, tangki, kolam bersama'};
+const SLUG={'1. Каркас здания':'karkas','2. Полы и стены первого этажа':'etazh1','3. Полы и стены второго этажа':'etazh2','4. Крыша':'krysha','5. Лестницы, окна и двери':'lestnica-okna-dveri','6. Внутренние инженерные сети':'seti','7. Встраиваемая мебель и оснащение':'mebel','8. Санузлы и чистовая отделка':'sanuzly-otdelka','9. Террасы и наружные работы':'terrasy','Здание ресепшена':'resepshen','Бассейн виллы 5':'bassein-v5','Бассейн виллы 6':'bassein-v6','Бассейн виллы 7':'bassein-v7','Бассейн виллы 8':'bassein-v8','Бассейн виллы 9':'bassein-v9','Общий бассейн':'obshchiy-bassein','Финальный видеоотчёт':'video','Дренаж':'drenazh','Канализация и септики':'kanalizaciya','Чистая вода':'voda','Траншеи, электрика, слаботочка':'transhei-elektrika','Насосная, баки, общий бассейн':'nasosnaya-bassein'};
 const SRV={'Неверный пароль':'Kata sandi salah','Неверный код или старый пароль':'Kode atau kata sandi lama salah','Пароль не короче 6 знаков':'Kata sandi minimal 6 karakter','Придумайте другой пароль':'Pilih kata sandi lain','Неверная ссылка':'Tautan salah','Файл больше 1 ГБ':'Berkas lebih dari 1 GB','Можно только фото, видео и звук':'Hanya foto, video dan suara','пустой файл':'berkas kosong'};
 const em=e=>{const m=(e&&e.message)||String(e);return SRV[m]?SRV[m]+' · '+m:m};
-const TABS=[...Array.from({length:9},(_,i)=>({k:'V'+(i+1),n:'Вилла '+(i+1),g:i>=4?VILLA.concat(POOL,FINAL):VILLA.concat(FINAL)})),{k:'NET',n:'Внешние сети',g:NET}];
+const V=n=>({k:'V'+n,n:'Вилла '+n,i:'Villa '+n,g:VILLA.concat(FINAL)});
+const TABS=[...[1,2,3,4,5,6,7,10,8,9].map(V),{k:'NET',n:'Внешние сети, ресепшен, бассейны',i:'Jaringan luar, resepsionis, kolam',g:NET.concat(EXTRA)}];
 const KEY='pistachio-check-v1';let S={},cur='V1';
 try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -182,12 +212,42 @@ async function verdict(id,s){if(!ONLINE){apply(id,s);return}
  catch(e){try{sessionStorage.removeItem(PASS)}catch(x){}alert('Keputusan tidak tersimpan · Вердикт не сохранён: '+em(e))}}
 const items=t=>t.g.flatMap((g,i)=>g[1].map((x,j)=>({id:t.k+'.'+g[0]+'.'+j,x,g:g[0]})));
 function count(t){const a=items(t),v=a.map(i=>(S[i.id]||{}).s);return{ok:v.filter(s=>s=='ok').length,bad:v.filter(s=>s=='bad').length,all:a.length-v.filter(s=>s=='na').length}}
-function nav(){$('nav').replaceChildren(...TABS.map(t=>{const c=count(t);const b=el('button',t.k==cur?'on':'',`${t.k=='NET'?'Jaringan luar':'Villa '+t.k.slice(1)}\n${t.n} ${c.ok}/${c.all}${c.bad?' ⚠'+c.bad:''}`);b.onclick=()=>{cur=t.k;draw()};return b}));
+function nav(){$('nav').replaceChildren(...TABS.map(t=>{const c=count(t);const b=el('button',t.k==cur?'on':'',`${t.i}\n${t.n} ${c.ok}/${c.all}${c.bad?' ⚠'+c.bad:''}`);b.onclick=()=>{cur=t.k;draw()};return b}));
  const c=TABS.map(count).reduce((a,b)=>({ok:a.ok+b.ok,bad:a.bad+b.bad,all:a.all+b.all}));$('sum').textContent=`diterima ${c.ok} dari ${c.all}, catatan ${c.bad} · принято ${c.ok} из ${c.all}, замечаний ${c.bad}`}
 let OPEN=null,OPENT=null;
-function bar(t){const c=count(t),e=$('cur');e.textContent=t.k=='NET'?'Jaringan luar · Внешние сети':`Villa ${t.k.slice(1)} · Вилла ${t.k.slice(1)}`;e.append(el('small','',OPEN?`${GID[OPEN]||OPEN} · ${OPEN}`:`${c.ok}/${c.all}`));$('fold').disabled=!OPEN}
+function bar(t){const c=count(t),e=$('cur');e.textContent=`${t.i} · ${t.n}`;e.append(el('small','',OPEN?`${GID[OPEN]||OPEN} · ${OPEN}`:`${c.ok}/${c.all}`));$('fold').disabled=!OPEN}
 function openSec(g){OPEN=OPEN==g?null:g;draw();const h=document.querySelector(`[data-g="${g}"]`);if(h)h.scrollIntoView({block:'start'})}
-function draw(){const t=TABS.find(t=>t.k==cur);const out=[];let last='',body=null;if(OPENT!=cur){OPEN=null;OPENT=cur}
+const STS={new:['DICATAT','ЗАПИСАНО','#FFE699'],work:['DIKERJAKAN','В РАБОТЕ','#9DC3E6'],review:['DIPERIKSA','НА ПРОВЕРКЕ','#F4B183'],returned:['DITOLAK','ОТКЛОНЕНО','#FF7C80'],closed:['SELESAI','ЗАКРЫТО','#A9D18E'],cancelled:['DIBATALKAN','СНЯТО','#D9D9D9']};
+let VIEW=false,REM=null,BUSY='';
+async function loadRem(){if(!ONLINE)return;try{REM=await call('listRemarks');draw()}catch(e){BUSY=em(e);draw()}}
+async function withPass(fn){let p='';try{p=sessionStorage.getItem(PASS)||''}catch(e){}if(!p)p=await askPass();if(!p)return;
+ try{net('Menyimpan… · Сохраняю…');REM=await fn(p);try{sessionStorage.setItem(PASS,p)}catch(e){}net('Tersimpan · Сохранено, отчёт обновлён');const y=scrollY;draw();scrollTo(0,y)}
+ catch(e){try{sessionStorage.removeItem(PASS)}catch(x){}net('');alert('Tidak tersimpan · Не сохранено: '+em(e))}}
+function move(r,to,files){const text=to=='returned'||to=='cancelled'?prompt('Alasan · Причина')||'':'';return withPass(p=>call('setStatus',r.id,to,text,files||[],p))}
+async function fixFiles(t,r,list){const id='fix-'+r.id,names=[];for(const f of list){try{const d=new Date(),p2=x=>String(x).padStart(2,'0'),ext=(f.name.match(/\.\w+$/)||[''])[0].toLowerCase();
+  const name=`${t.k}_ispravlenie_${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}_${p2(d.getHours())}${p2(d.getMinutes())}${p2(d.getSeconds())}_${names.length+1}${ext}`;
+  status(id,`Mengunggah · Загружаю ${f.name}: 0 %`);const url=await call('startUpload',t.k,name,f.type||'application/octet-stream',f.size);
+  for(let p=0;p<f.size;p+=CHUNK){await call('sendChunk',url,await b64(f.slice(p,p+CHUNK)),p,f.size);status(id,`Mengunggah · Загружаю: ${Math.round(Math.min(p+CHUNK,f.size)*100/f.size)} %`)}names.push(name)}
+  catch(e){status(id,`TIDAK terunggah · НЕ загружено. ${em(e)}`);return}}
+ status(id,'');await move(r,'review',names)}
+function remCards(t){if(!ONLINE)return[el('p','it','Buka lewat tautan · Откройте по ссылке из чата')];if(!REM)return[el('p','it',BUSY||'Memuat… · Загружаю…')];
+ const list=REM.filter(r=>r.unit==t.k&&r.st!='info');if(!list.length)return[el('p','it','Belum ada catatan · Замечаний пока нет')];
+ return list.map(r=>{const s=STS[r.st],d=el('div','it');d.style.borderColor=s[2];const h=el('div');const b=el('span','st',`${s[0]} · ${s[1]}`);b.style.background=s[2];h.append(el('b','',r.id+'  '),b);d.append(h,el('div','idn',r.idn),el('div','ru',r.ru),el('div','id',`${GID[r.sec]||r.secid} · ${r.sec}`));
+  const links=(box,fs)=>fs.forEach((f,n)=>{const a=el('a','',`▶ ${n+1}`);if(f.u){a.href=f.u;a.target='_blank';a.rel='noopener'}box.append(a)});
+  const fl=el('div','files');links(fl,r.files);d.append(fl);
+  for(const x of r.hist){const l=el('div','hist',`${x.at.slice(8,10)}.${x.at.slice(5,7)} · ${STS[x.st][1]}${x.by?' · '+x.by:''}${x.text?': '+x.text:''} `);links(l,x.files);d.append(l)}
+  const due=el('input');due.type='date';due.value=r.due;due.onchange=()=>withPass(p=>call('setDue',r.id,due.value,p));const dl=el('label','hist','Tenggat · Срок ');dl.append(due);d.append(dl);
+  const row=el('div','row'),btn=(n,c,f)=>{const x=el('button',c,n);x.onclick=f;row.append(x)},st=r.st;
+  if(st=='new'||st=='returned')btn('Mulai dikerjakan\nВзять в работу','',()=>move(r,'work'));
+  if(st=='new'||st=='work'||st=='returned'){const pick=el('input');pick.type='file';pick.accept='image/*,video/*';pick.multiple=true;pick.hidden=true;pick.onchange=()=>fixFiles(t,r,[...pick.files]);
+   btn('Sudah diperbaiki + foto\nИсправлено, приложить фото','',()=>pick.click());btn('Sudah diperbaiki, tanpa foto\nИсправлено без фото','',()=>move(r,'review'));row.append(pick)}
+  if(st!='closed'&&st!='cancelled')btn('Terima, selesai\nПринять и закрыть','v-ok',()=>move(r,'closed'));
+  if(st=='review'||st=='closed')btn('Tolak\nОтклонить','v-bad',()=>move(r,'returned'));
+  if(st!='closed'&&st!='cancelled')btn('Batalkan catatan\nСнять замечание','v-na',()=>move(r,'cancelled'));
+  if(st=='cancelled')btn('Kembalikan\nВернуть','',()=>move(r,'new'));
+  const up=el('div','id',UP['fix-'+r.id]||'');up.dataset.u='fix-'+r.id;d.append(row,up);return d})}
+function draw(){const t=TABS.find(t=>t.k==cur);$('rem').textContent=VIEW?'Daftar periksa\nЧек-лист':'Catatan\nЗамечания';
+ if(VIEW){$('main').replaceChildren(...remCards(t));nav();bar(t);$('cur').querySelector('small').textContent='Catatan · Замечания';$('fold').hidden=true;return}$('fold').hidden=false;const out=[];let last='',body=null;if(OPENT!=cur){OPEN=null;OPENT=cur}
  for(const i of items(t)){if(i.g!=last){const all=items(t).filter(x=>x.g==i.g),done=all.filter(x=>(S[x.id]||{}).s).length,files=all.reduce((n,x)=>n+((S[x.id]||{}).f||[]).length,0);
    const gh=el('button','sec'+(OPEN==i.g?' open':''),`${OPEN==i.g?'▼':'▶'} ${GID[i.g]||i.g}\n${i.g} · ${done}/${all.length}${files?' · файлов '+files:''}`),g=i.g;gh.dataset.g=g;gh.onclick=()=>openSec(g);body=el('div','sb');body.hidden=OPEN!=g;out.push(gh,body);last=g}
   const v=S[i.id]||{};const d=el('div','it '+(v.s||''));const h=el('div','txt'),tx=el('div');tx.append(el('div','idn',i.x[1]),el('div','ru',i.x[0]));h.append(tx,el('div','mark',v.s=='ok'?'✔':v.s=='bad'?'✖':''));d.append(h);if(v.s&&v.vby)d.append(el('div','id','✎ '+v.vby));if(i.x[2])d.append(el('div','urg','Mendesak, 26.12 · срочно, поручение 26.12'));
@@ -198,11 +258,7 @@ function draw(){const t=TABS.find(t=>t.k==cur);const out=[];let last='',body=nul
   const a=el('textarea');a.placeholder='Catatan, ukuran, batas waktu\nЧто увидел, размеры, срок исправления';a.rows=3;a.value=v.c||'';a.oninput=()=>{S[i.id]={...(S[i.id]||{}),c:a.value,by:$('who').value};save();push(i.id,1500)};d.append(r,a);body.append(d)}
  $('main').replaceChildren(...out);nav();bar(t)}
 for(const k of ['who','date']){$(k).value=S['_'+k]||'';$(k).oninput=()=>{S['_'+k]=$(k).value;save()}}
-$('rep').onclick=()=>{let s=`Pemeriksaan · Проверка Pistachio ${S._date||''} ${S._who||''}\n`;for(const t of TABS){const c=count(t);s+=`\n${t.k=='NET'?'Jaringan luar':'Villa '+t.k.slice(1)} · ${t.n}: diterima · принято ${c.ok} / ${c.all}\n`;for(const i of items(t)){const v=S[i.id]||{};if(v.s=='bad'||v.c)s+=`- ${v.s=='bad'?'catatan · замечание':'memo · заметка'}: ${i.x[1]} / ${i.x[0]}${v.c?'. '+v.c:''}\n`}}$('out').hidden=false;$('out').textContent=s};
-$('exp').onclick=()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download=`Proverka_Pistachio_${S._date||'bez_daty'}.json`;a.click()};
-$('impb').onclick=()=>$('imp').click();
-$('imp').onchange=async e=>{try{S=JSON.parse(await e.target.files[0].text());save();$('who').value=S._who||'';$('date').value=S._date||'';draw()}catch(x){alert('Berkas tidak terbaca · Файл не читается')}};
-$('fold').onclick=()=>openSec(OPEN);$('top').onclick=()=>scrollTo(0,0);
+$('rem').onclick=()=>{VIEW=!VIEW;draw();scrollTo(0,0);if(VIEW)loadRem()};$('xls').onclick=()=>{if(ONLINE)call('refresh').catch(()=>{})};$('fold').onclick=()=>openSec(OPEN);$('top').onclick=()=>scrollTo(0,0);
 draw();sync();if(ONLINE){setInterval(sync,60000);window.addEventListener('online',sync)}
 if(ONLINE)$('setp').onclick=setPass;else $('setp').hidden=true;
 </script></body></html>
