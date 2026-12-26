@@ -52,42 +52,63 @@ main button.sec.open{background:#333;color:#fff;border-color:#333}
 <script>
 // [русский, индонезийский, срочно по поручению 26.12]
 const VILLA=[
-['1. Конструкции',[
- ['Монолит и колонны закончены, нет трещин и оголённой арматуры','Beton dan kolom selesai, tanpa retak dan besi terbuka'],
- ['Металлические крепления усилены, химические анкеры схватились до соединения элементов','Sambungan logam diperkuat, angkur kimia sudah kering sebelum dipasang'],
- ['Дерево и бамбук без грибка и плесени, обработаны','Kayu dan bambu bebas jamur, sudah diberi perlakuan']]],
-['2. Крыша',[
- ['Контур крыши ровный (прогиб или горб не больше 20 мм), соответствует проекту','Garis atap lurus (selisih maks. 20 mm), sesuai desain'],
- ['Нет протечек и щелей у коньков и свесов','Tidak ada bocor dan celah pada atap']]],
-['3. Полы первого этажа',[
- ['Подшивка снизу без щелей','Plafon bawah lantai tanpa celah',1],
- ['Фанера закреплена жёстко: не скрипит, не прогибается','Multiplek terpasang kaku, tidak bunyi, tidak melendut',1],
- ['Утеплитель и лаги уложены по всей площади','Insulasi dan balok lantai lengkap'],
- ['Видеоотчёт по вилле снят и отправлен заказчику','Video laporan villa sudah dibuat dan dikirim',1]]],
-['4. Стены второго этажа',[
- ['Монтаж межкомнатных стен начат / закончен (записать что)','Pemasangan dinding dalam lantai 2',1],
- ['Стены вертикальны (проверено уровнем, отклонение записано)','Dinding tegak (cek waterpass, catat selisih)',1],
- ['Углы прямые (проверены диагонали, записаны)','Sudut siku (cek diagonal, catat)',1]]],
-['5. Герметизация',[
- ['Стыки стен с соседними виллами без щелей','Sambungan dinding dengan villa sebelah tanpa celah',1],
- ['Стыки стен с крышей и потолком без щелей','Sambungan dinding dengan atap dan plafon tanpa celah',1]]],
-['6. Лестница, окна, двери',[
- ['Лестница смонтирована по замерам, жёсткая, ступени ровные','Tangga terpasang kaku, anak tangga rata'],
- ['Окна установлены, открываются, примыкания закрыты','Jendela terpasang, bisa dibuka, celah tertutup'],
- ['Двери установлены, не заедают','Pintu terpasang, tidak macet']]],
-['7. Внутренние сети',[
- ['Электрика по чертежам ред. 10 (16.12), фото трасс до зашивки','Listrik sesuai gambar rev. 10, foto sebelum ditutup'],
- ['Водопровод проверен под давлением, нет протечек','Pipa air diuji tekanan, tidak bocor'],
- ['Канализация пролита водой, уклоны есть, нет протечек','Saluran air kotor diuji siram, kemiringan cukup'],
- ['Водонагреватели: места и подводки готовы (100 л и 60 л)','Tempat dan pipa water heater siap (100 L dan 60 L)'],
- ['Кондиционеры: трассы фреона и дренаж конденсата проложены','Pipa AC dan drain kondensat terpasang']]],
-['8. Отделка и сдача',[
- ['Напольное покрытие и санузлы закончены, уклон к трапу','Lantai dan kamar mandi selesai, miring ke floor drain'],
- ['Наружные блоки кондиционеров на ножках с навесом; под полом геотекстиль и щебень','Unit luar AC pakai dudukan dan atap; geotekstil dan kerikil di bawah lantai'],
- ['Два огнетушителя, расстояние не больше 15 м','Dua APAR, jarak maks. 15 m']]]];
-const POOL=[['9. Приватный бассейн',[
- ['Чаша и гидроизоляция выполнены, проверка наливом 24 часа','Kolam dan waterproofing, uji rendam 24 jam'],
- ['Вода на бассейн берётся сырая, мимо очистки; выпуски и перелив готовы','Air kolam dari air baku; outlet dan overflow siap']]]];
+['1. Каркас здания',[
+ ['Монолитные конструкции','Struktur beton cor (monolit)'],
+ ['Металлические конструкции с креплениями','Struktur logam beserta sambungan dan angkur'],
+ ['Деревянные и бамбуковые колонны и балки','Kolom dan balok kayu dan bambu'],
+ ['Химическая обработка поверхностей дерева, бамбука и железобетона','Perlakuan kimia pada kayu, bambu dan beton bertulang']]],
+['2. Полы и стены первого этажа',[
+ ['Дерево и бамбук: материалы и конструкции полов и стен','Kayu dan bambu: material serta struktur lantai dan dinding',1],
+ ['Монолит и газоблок: конструкции полов и стен','Beton cor dan bata ringan: struktur lantai dan dinding'],
+ ['Подшивка тримдек, уплотнение пеной и бетоном, укладка минеральной ваты','Pelapis bondek, pengisian foam dan beton, pemasangan mineral wool',1],
+ ['Герметизация и шумоизоляция','Penutupan celah dan peredam suara',1],
+ ['Стыковка стен между виллами','Sambungan dinding antar villa',1]]],
+['3. Полы и стены второго этажа',[
+ ['Дерево и бамбук: материалы и конструкции полов и стен','Kayu dan bambu: material serta struktur lantai dan dinding',1],
+ ['Монолит и газоблок: конструкции полов и стен','Beton cor dan bata ringan: struktur lantai dan dinding'],
+ ['Подшивка фанерой, уплотнение пеной и бетоном, укладка минеральной ваты','Pelapis multiplek, pengisian foam dan beton, pemasangan mineral wool'],
+ ['Стыковка стен между виллами','Sambungan dinding antar villa',1]]],
+['4. Крыша',[
+ ['Бамбуковые и деревянные элементы конструкции кровли','Elemen rangka atap dari bambu dan kayu'],
+ ['Пароизоляционная и термоизолирующая мембрана кровли','Membran atap penahan uap dan panas'],
+ ['Шумоизоляционные материалы кровли','Material peredam suara atap'],
+ ['Стыковка стен и потолков','Sambungan dinding dengan plafon',1],
+ ['Протечки, щели, форма кровли','Kebocoran, celah, bentuk atap']]],
+['5. Лестницы, окна и двери',[
+ ['Лестница: конструктив и отделка','Tangga: konstruksi dan finishing'],
+ ['Окна: конструктив и отделка','Jendela: konstruksi dan finishing'],
+ ['Входные и межкомнатные двери: конструктив и отделка','Pintu masuk dan pintu dalam: konstruksi dan finishing']]],
+['6. Внутренние инженерные сети',[
+ ['Электрика','Listrik'],
+ ['Водопровод','Pipa air bersih'],
+ ['Канализация','Pipa air kotor'],
+ ['Водонагреватели','Water heater'],
+ ['Кондиционеры с трубопроводами фреона','AC beserta pipa freon'],
+ ['Электрощиток и заземление','Panel listrik dan grounding'],
+ ['Интернет и слаботочные линии','Internet dan arus lemah'],
+ ['Вытяжки и вентиляция','Exhaust dan ventilasi']]],
+['7. Встраиваемая мебель и оснащение',[
+ ['Размеры и расположение встраиваемой мебели','Ukuran dan posisi furnitur tanam'],
+ ['Расположение элементов противопожарной системы','Posisi perangkat pemadam dan alarm kebakaran']]],
+['8. Санузлы и чистовая отделка',[
+ ['Гидроизоляция мокрых зон и уклон к трапу','Waterproofing area basah dan kemiringan ke floor drain'],
+ ['Сантехнические приборы','Perlengkapan saniter'],
+ ['Напольное покрытие','Penutup lantai'],
+ ['Отделка стен и каменная облицовка','Finishing dinding dan pelapis batu alam'],
+ ['Лак и покраска','Pernis dan cat']]],
+['9. Террасы и наружные работы',[
+ ['Террасы и перила','Teras dan railing'],
+ ['Водосток с крыши','Talang dan pembuangan air hujan'],
+ ['Наружные блоки кондиционеров','Unit luar AC'],
+ ['Геотекстиль и щебень под полом','Geotekstil dan kerikil di bawah lantai']]]];
+const POOL=[
+['10. Приватный бассейн',[
+ ['Конструктив чаши и агрегатного отсека','Struktur kolam dan ruang pompa kolam'],
+ ['Гидроизоляция чаши и агрегатного отсека','Waterproofing kolam dan ruang pompa kolam'],
+ ['Трубопроводы обвязки бассейна','Pipa sirkulasi kolam']]]];
+const FINAL=[
+['Финальный видеоотчёт по вилле',[
+ ['Видеоотчёт по вилле снят и отправлен заказчику','Video laporan villa sudah dibuat dan dikirim',1]]]];
 const NET=[
 ['Дренаж',[
  ['Углы наклона септика и стыки проверены повторно ДО засыпки','Kemiringan septik dan sambungan dicek ulang SEBELUM urug',1],
@@ -113,10 +134,11 @@ const NET=[
  ['Насосная: стены, пол, приямок, кровля, дверь, вентиляция','Ruang pompa: dinding, lantai, sump pit, atap, pintu, ventilasi'],
  ['Выгородка и два бака по 5100 л','Enclosure dan dua tangki 5100 L'],
  ['Общий бассейн по утверждённому чертежу 10.10','Kolam bersama sesuai gambar disetujui 10.10']]]];
-const GID={'1. Конструкции':'1. Struktur','2. Крыша':'2. Atap','3. Полы первого этажа':'3. Lantai 1','4. Стены второго этажа':'4. Dinding lantai 2','5. Герметизация':'5. Penutupan celah','6. Лестница, окна, двери':'6. Tangga, jendela, pintu','7. Внутренние сети':'7. Instalasi dalam villa','8. Отделка и сдача':'8. Finishing dan serah terima','9. Приватный бассейн':'9. Kolam pribadi','Дренаж':'Drainase','Канализация и септики':'Air limbah dan septik','Чистая вода':'Air bersih','Траншеи, электрика, слаботочка':'Galian, listrik, arus lemah','Насосная, баки, общий бассейн':'Ruang pompa, tangki, kolam bersama'};
+const GID={'1. Каркас здания':'1. Rangka bangunan','2. Полы и стены первого этажа':'2. Lantai dan dinding lantai 1','3. Полы и стены второго этажа':'3. Lantai dan dinding lantai 2','4. Крыша':'4. Atap','5. Лестницы, окна и двери':'5. Tangga, jendela dan pintu','6. Внутренние инженерные сети':'6. Instalasi dalam villa','7. Встраиваемая мебель и оснащение':'7. Furnitur tanam dan perlengkapan','8. Санузлы и чистовая отделка':'8. Kamar mandi dan finishing','9. Террасы и наружные работы':'9. Teras dan pekerjaan luar','10. Приватный бассейн':'10. Kolam pribadi','Финальный видеоотчёт по вилле':'Video laporan akhir villa','Дренаж':'Drainase','Канализация и септики':'Air limbah dan septik','Чистая вода':'Air bersih','Траншеи, электрика, слаботочка':'Galian, listrik, arus lemah','Насосная, баки, общий бассейн':'Ruang pompa, tangki, kolam bersama'};
+const SLUG={'1. Каркас здания':'karkas','2. Полы и стены первого этажа':'etazh1','3. Полы и стены второго этажа':'etazh2','4. Крыша':'krysha','5. Лестницы, окна и двери':'lestnica-okna-dveri','6. Внутренние инженерные сети':'seti','7. Встраиваемая мебель и оснащение':'mebel','8. Санузлы и чистовая отделка':'sanuzly-otdelka','9. Террасы и наружные работы':'terrasy','10. Приватный бассейн':'bassein','Финальный видеоотчёт по вилле':'video','Дренаж':'drenazh','Канализация и септики':'kanalizaciya','Чистая вода':'voda','Траншеи, электрика, слаботочка':'transhei-elektrika','Насосная, баки, общий бассейн':'nasosnaya-bassein'};
 const SRV={'Неверный пароль':'Kata sandi salah','Неверный код или старый пароль':'Kode atau kata sandi lama salah','Пароль не короче 6 знаков':'Kata sandi minimal 6 karakter','Придумайте другой пароль':'Pilih kata sandi lain','Неверная ссылка':'Tautan salah','Файл больше 1 ГБ':'Berkas lebih dari 1 GB','Можно только фото, видео и звук':'Hanya foto, video dan suara','пустой файл':'berkas kosong'};
 const em=e=>{const m=(e&&e.message)||String(e);return SRV[m]?SRV[m]+' · '+m:m};
-const TABS=[...Array.from({length:9},(_,i)=>({k:'V'+(i+1),n:'Вилла '+(i+1),g:i>=4?VILLA.concat(POOL):VILLA})),{k:'NET',n:'Внешние сети',g:NET}];
+const TABS=[...Array.from({length:9},(_,i)=>({k:'V'+(i+1),n:'Вилла '+(i+1),g:i>=4?VILLA.concat(POOL,FINAL):VILLA.concat(FINAL)})),{k:'NET',n:'Внешние сети',g:NET}];
 const KEY='pistachio-check-v1';let S={},cur='V1';
 try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -129,7 +151,8 @@ const call=async(fn,...a)=>{const r=await fetch(API,{method:'POST',credentials:'
 const b64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.slice(r.result.indexOf(',')+1));r.onerror=no;r.readAsDataURL(blob)});
 const status=(id,x)=>{UP[id]=x;const e=document.querySelector(`[data-u="${id}"]`);if(e)e.textContent=x};
 async function upload(t,i,files){for(const f of files){try{if(!f.size)throw new Error('пустой файл');
- const stamp=new Date().toISOString().slice(0,19).replace(/[:T]/g,'-');const name=`${stamp}_${t.k}_etap${parseInt(i.g,10)||0}_punkt${+i.id.split('.').pop()+1}_${f.name}`;
+ const d=new Date(),p2=x=>String(x).padStart(2,'0'),ext=(f.name.match(/\.\w+$/)||[''])[0].toLowerCase(),num=parseInt(i.g,10);
+ const name=`${t.k}_${num?p2(num)+'-':''}${+i.id.split('.').pop()+1}_${SLUG[i.g]}_${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}_${p2(d.getHours())}${p2(d.getMinutes())}${p2(d.getSeconds())}_${files.indexOf(f)+1}${ext}`;
  status(i.id,`Mengunggah · Загружаю ${f.name}: 0 %`);const url=await call('startUpload',t.k,name,f.type||'application/octet-stream',f.size);
  for(let p=0;p<f.size;p+=CHUNK){await call('sendChunk',url,await b64(f.slice(p,p+CHUNK)),p,f.size);status(i.id,`Mengunggah · Загружаю ${f.name}: ${Math.round(Math.min(p+CHUNK,f.size)*100/f.size)} %`)}
  const v=S[i.id]||{};S[i.id]={...v,f:[...(v.f||[]),name],by:$('who').value};save();push(i.id);status(i.id,`Di Drive · На Диске: ${name}`)}
